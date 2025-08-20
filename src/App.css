@@ -1,0 +1,125 @@
+:root {
+    --bg: #1e1e1e;
+    --panel: rgba(30, 30, 30, 0.85);
+    --button: #2e2e2e;
+    --text: #ffffff;
+    --accent: #ff9500;
+    --equal: #34c759;
+    --function: #636366;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f0f0f, #2c2c2c);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.calculator-container {
+    max-width: 360px;
+    margin: 40px auto;
+    padding: 20px;
+    border-radius: 20px;
+    background-color: var(--panel);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.display {
+    background-color: #000;
+    color: var(--text);
+    font-size: 2.5rem;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: right;
+    margin-bottom: 20px;
+    min-height: 80px;
+    box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.05);
+}
+
+.previous {
+    font-size: 1rem;
+    color: #aaa;
+}
+
+.current {
+    font-family: Consolas, "Courier New", monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding: 20px;
+    background-color: var(--bg);
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.calculator-grid button {
+    font-size: 1.5rem;
+    padding: 20px;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--button);
+    color: var(--text);
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.calculator-grid button:hover {
+    background-color: #3a3a3a;
+    transform: scale(1.05);
+}
+
+.calculator-grid button:active {
+    transform: scale(0.98);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+button.operator {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+button.operator:hover {
+    background-color: #e08900;
+}
+
+button.equal {
+    grid-column: span 2;
+    background-color: var(--equal);
+    color: #fff;
+}
+
+button.equal:hover {
+    background-color: #28a745;
+}
+
+button.function {
+    background-color: var(--function);
+}
+
+button.function:hover {
+    background-color: #4c4c4e;
+}
+
+@media (max-width: 400px) {
+    .calculator-grid button {
+        padding: 16px;
+        font-size: 1.2rem;
+    }
+
+    .display {
+        font-size: 2rem;
+        padding: 16px;
+    }
+}
